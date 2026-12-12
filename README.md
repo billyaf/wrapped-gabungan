@@ -2,7 +2,7 @@
 
 **Rekap belanja Shopee + TikTok Shop dalam satu kartu, lengkap dengan "setara berapa jam kerja UMR". Diolah 100% di perangkatmu.**
 
-<p align="center"><img src="docs/contoh-kartu.png" alt="Contoh kartu Wrapped Gabungan" width="300"></p>
+<p align="center"><img src="docs/contoh-kartu.png" alt="Contoh resi Wrapped Gabungan: total Rp6.632.000, setara 200 jam kerja UMR Jakarta, tipe pembeli Penjelajah Dua Dunia" width="300"></p>
 
 Setiap akhir tahun Shopee dan TikTok Shop membuat rekap belanja masing-masing. Kalau kamu belanja di dua tempat, total sebenarnya tidak pernah terlihat. Angka Rp6 juta juga terasa biasa saja, sampai kamu sadar itu **200 jam kerja** dengan gaji UMR Jakarta.
 
@@ -54,13 +54,19 @@ Tes mencakup parser harga Rupiah, tanggal, teks Shopee (web dan aplikasi), arsip
 index.html            halaman utama
 src/parsers.js        pembaca Shopee, TikTok, CSV
 src/recap.js          hitungan rekap, UMR, tipe pembeli
-src/card.js           gambar kartu 1080x1920 (Canvas)
+src/card.js           gambar resi 1080x1920 (Canvas)
+src/style.css         tampilan halaman
+fonts/                Barlow dan Barlow Condensed (SIL OFL 1.1)
 src/unzip.js          pembaca ZIP mini (DecompressionStream)
 src/sample-data.js    data contoh karangan
 samples/              file contoh tiap format
 docs/SPEC.md          spesifikasi 1 halaman
 docs/ISSUES.md        daftar issue
 ```
+
+## Desain
+
+Kartunya dibuat seperti resi paket yang ditempel di kardus: cetakan hitam putih ala printer thermal, total belanja sebagai "nilai isi paket", jam kerja UMR sebagai "berat paket", dan tipe pembeli sebagai stempel merah. Huruf memakai Barlow dan Barlow Condensed yang disimpan di folder `fonts/` dengan lisensi SIL Open Font License 1.1 (lihat `fonts/OFL.txt`), jadi halaman tidak memuat apa pun dari luar.
 
 ## Keterbatasan yang diketahui
 
@@ -78,4 +84,4 @@ Tidak berafiliasi dengan Shopee, TikTok, atau Tokopedia.
 
 ## English summary
 
-**Wrapped Gabungan** ("Combined Wrapped") merges your yearly Shopee and TikTok Shop spending into one shareable 1080x1920 story card, and translates the total into **hours of work at the regional minimum wage** (default: Jakarta 2026, Rp5,729,876/month; hourly = monthly / 173 per Indonesian regulation). Data can be entered by typing totals, pasting text from Shopee's order page, uploading TikTok's "Download your data" archive (ZIP/JSON/TXT, unzipped in-browser), or a CSV. Everything runs client-side with no network access (CSP `connect-src 'none'`), no build step and no dependencies. Run `npm test` for the parser tests. MIT licensed. Not affiliated with Shopee, TikTok or Tokopedia.
+**Wrapped Gabungan** ("Combined Wrapped") merges your yearly Shopee and TikTok Shop spending into one shareable 1080x1920 story card styled as a parcel shipping label, and translates the total into **hours of work at the regional minimum wage** (default: Jakarta 2026, Rp5,729,876/month; hourly = monthly / 173 per Indonesian regulation). Data can be entered by typing totals, pasting text from Shopee's order page, uploading TikTok's "Download your data" archive (ZIP/JSON/TXT, unzipped in-browser), or a CSV. Everything runs client-side with no network access (CSP `connect-src 'none'`), no build step and no dependencies. Run `npm test` for the parser tests. MIT licensed. Not affiliated with Shopee, TikTok or Tokopedia.
