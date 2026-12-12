@@ -28,8 +28,8 @@ Wrapped Gabungan menggabungkan keduanya jadi satu kartu ukuran Story (1080x1920)
 
 ## Coba sekarang
 
-- Demo: https://billyaf.github.io/wrapped-gabungan/ (aktif setelah GitHub Pages dinyalakan)
-- Atau jalankan lokal:
+- Demo online: menyusul, tautannya ditaruh di sini begitu sudah aktif.
+- Jalankan lokal:
 
 ```bash
 git clone https://github.com/billyaf/wrapped-gabungan.git

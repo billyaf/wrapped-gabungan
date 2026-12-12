@@ -18,4 +18,4 @@ Siap dipindahkan ke GitHub Issues setelah repo dipublikasikan.
 | 12 | Uji format arsip TikTok asli dari akun Indonesia | tes, butuh bantuan | terbuka |
 | 13 | OCR tangkapan layar pesanan (Tesseract.js, tetap di perangkat) | fitur | terbuka |
 | 14 | Preset UMR per provinsi | fitur | terbuka |
-| 15 | Deploy ke GitHub Pages | setup | terbuka |
+| 15 | Pasang demo online (hosting statis, bukan GitHub Pages) | setup | terbuka |
