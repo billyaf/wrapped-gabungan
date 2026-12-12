@@ -82,11 +82,12 @@ export function parseShopeeText(text) {
     last = re.lastIndex;
     if (CANCELLED.test(block)) continue;
     const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const shop = guessShopeeShop(lines);
     orders.push({
       platform: 'shopee',
       date: findDateInLines(lines),
-      shop: guessShopeeShop(lines),
-      product: guessShopeeProduct(lines),
+      shop,
+      product: guessShopeeProduct(lines, shop),
       total: parseRupiah(m[1]),
     });
   }
@@ -102,8 +103,9 @@ function guessShopeeShop(lines) {
   return first || null;
 }
 
-function guessShopeeProduct(lines) {
-  const cand = lines.filter((l) => !SHOPEE_NOISE.test(l) && l.length > 12);
+function guessShopeeProduct(lines, shop) {
+  const start = shop ? lines.indexOf(shop) + 1 : 0;
+  const cand = lines.slice(start).filter((l) => !SHOPEE_NOISE.test(l) && l !== shop && l.length > 6);
   return cand.length ? cand[0].slice(0, 80) : null;
 }
 

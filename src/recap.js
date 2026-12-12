@@ -100,7 +100,7 @@ export function persona(r) {
   if (share >= 0.5) {
     return { title: 'Penjelajah Dua Dunia', line: 'Bandingkan harga dulu, checkout kemudian.' };
   }
-  if (r.salaryMonths >= 3) {
+  if (r.salaryMonths >= 2) {
     return { title: 'Penggerak Ekonomi Nasional', line: 'Kurir sudah hafal alamat rumahmu.' };
   }
   return { title: 'Pembeli Santai', line: 'Belanja secukupnya, masih aman.' };

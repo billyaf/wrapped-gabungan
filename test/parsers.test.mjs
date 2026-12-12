@@ -33,6 +33,7 @@ test('parseShopeeText mengambil Total Pesanan dan melewati yang batal', () => {
   assert.equal(orders.length, 6);
   assert.ok(orders.every((o) => o.platform === 'shopee' && o.total > 10000));
   assert.ok(orders[0].shop && !/chat/i.test(orders[0].shop));
+  assert.ok(orders[0].product && orders[0].product !== orders[0].shop);
 });
 
 test('parseShopeeText juga paham format aplikasi', () => {
@@ -74,4 +75,14 @@ test('buildRecap memakai total cepat dan UMR yang diubah', () => {
   assert.equal(r.total, 4000000);
   assert.equal(r.salaryMonths, 2);
   assert.ok(Math.abs(r.workHours - 346) < 1e-9);
+});
+
+test('readZipText membuka arsip ZIP TikTok tanpa pustaka luar', async () => {
+  const { readZipText } = await import('../src/unzip.js');
+  const buf = readFileSync(new URL('../samples/arsip-tiktok-contoh.zip', import.meta.url));
+  const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+  const entries = await readZipText(ab, (n) => n.endsWith('.json'));
+  assert.equal(entries.length, 2);
+  const shop = entries.find((e) => /Order History/.test(e.name));
+  assert.equal(parseTikTokExport(shop.text).length, 6);
 });
