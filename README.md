@@ -2,6 +2,8 @@
 
 **Rekap belanja Shopee + TikTok Shop dalam satu kartu, lengkap dengan "setara berapa jam kerja UMR". Diolah 100% di perangkatmu.**
 
+Try Here : https://wrapped-gabungan.vercel.app/
+
 <p align="center"><img src="docs/contoh-kartu.png" alt="Contoh resi Wrapped Gabungan: total Rp6.632.000, setara 200 jam kerja UMR Jakarta, tipe pembeli Penjelajah Dua Dunia" width="300"></p>
 
 Setiap akhir tahun Shopee dan TikTok Shop membuat rekap belanja masing-masing. Kalau kamu belanja di dua tempat, total sebenarnya tidak pernah terlihat. Angka Rp6 juta juga terasa biasa saja, sampai kamu sadar itu **200 jam kerja** dengan gaji UMR Jakarta.
