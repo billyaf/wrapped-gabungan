@@ -4,112 +4,124 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Halaman ini tidak boleh mengirim data ke mana pun: semua koneksi keluar diblokir. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'">
-  <title>Wrapped Gabungan: rekap belanja Shopee + TikTok Shop</title>
-  <meta name="description" content="Gabungkan rekap belanja Shopee dan TikTok Shop dalam satu kartu, lengkap dengan setara berapa jam kerja UMR. Diolah di perangkatmu sendiri.">
-  <meta name="theme-color" content="#120D24">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'">
+  <title>Wrapped Gabungan: resi belanja Shopee + TikTok Shop setahun</title>
+  <meta name="description" content="Gabungkan belanja Shopee dan TikTok Shop setahun dalam satu resi yang bisa dibagikan, lengkap dengan setara berapa jam kerja UMR. Dihitung di perangkatmu sendiri.">
+  <meta name="theme-color" content="#C4955F">
+  <link rel="preload" href="fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-  <header class="hero">
-    <p class="eyebrow">Wrapped Gabungan</p>
-    <h1>Shopee + TikTok Shop,<br>dalam satu kartu.</h1>
-    <p class="lead">Lihat total belanja online kamu setahun dan setara berapa jam kerja UMR. Semua dihitung di HP atau laptopmu sendiri, tidak ada data yang dikirim ke server mana pun.</p>
-    <div class="hero-actions">
-      <button id="btn-sample" class="btn ghost" type="button">Coba dengan data contoh</button>
-      <a class="btn primary" href="#data">Pakai data sendiri</a>
-    </div>
+  <a class="skip" href="#data">Langsung ke isian data</a>
+
+  <header class="masthead">
+    <p class="brand">Wrapped Gabungan</p>
+    <a class="masthead-link" href="https://github.com/billyaf/wrapped-gabungan">Kode sumber di GitHub</a>
   </header>
 
-  <main>
-    <section id="data" class="panel">
-      <h2><span class="num">1</span> Masukkan data belanja</h2>
-      <p class="hint">Pilih cara yang paling gampang buatmu. Boleh digabung, misalnya Shopee lewat tempel teks dan TikTok lewat arsip data.</p>
-
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" data-tab="cepat">Ketik total</button>
-        <button role="tab" aria-selected="false" data-tab="shopee">Tempel dari Shopee</button>
-        <button role="tab" aria-selected="false" data-tab="tiktok">Arsip TikTok</button>
-        <button role="tab" aria-selected="false" data-tab="csv">CSV</button>
-      </div>
-
-      <div class="tabpanel" data-panel="cepat">
-        <p class="hint">Paling cepat. Di aplikasi Shopee, buka <b>Saya</b> lalu <b>Shopee Member</b>, ketuk panah kecil di banner untuk melihat total belanja. Totalnya dibagi Januari sampai Juni dan Juli sampai Desember, jadi jumlahkan keduanya.</p>
-        <label class="field"><span>Total Shopee</span><input id="q-shopee" inputmode="numeric" placeholder="contoh: 3.500.000"></label>
-        <label class="field"><span>Total TikTok Shop</span><input id="q-tiktok" inputmode="numeric" placeholder="contoh: 2.100.000"></label>
-        <label class="field"><span>Marketplace lain (opsional)</span><input id="q-lainnya" inputmode="numeric" placeholder="contoh: 500.000"></label>
-        <p class="hint small">Kalau diisi, angka ini menggantikan total dari pesanan yang diunggah untuk platform yang sama.</p>
-      </div>
-
-      <div class="tabpanel" data-panel="shopee" hidden>
-        <ol class="steps">
-          <li>Buka <b>shopee.co.id</b> di browser, masuk, lalu buka <b>Pesanan Saya</b> dan tab <b>Selesai</b>.</li>
-          <li>Gulir ke bawah sampai semua pesanan tahun ini muncul.</li>
-          <li>Pilih semua teks (Ctrl+A, atau tahan layar lalu <b>Pilih semua</b>), salin, lalu tempel di bawah.</li>
-        </ol>
-        <textarea id="shopee-text" rows="7" placeholder="Tempel teks halaman Pesanan Saya di sini"></textarea>
-        <button id="btn-shopee" class="btn primary" type="button">Baca pesanan Shopee</button>
-        <p class="hint small">Aplikasi membaca baris "Total Pesanan" atau "Total N produk". Pesanan yang dibatalkan dilewati. Daftar Shopee biasanya tidak menampilkan tanggal, jadi bulan paling boros diambil dari sumber lain.</p>
-      </div>
-
-      <div class="tabpanel" data-panel="tiktok" hidden>
-        <ol class="steps">
-          <li>Di TikTok buka <b>Profil</b>, menu <b>☰</b>, <b>Pengaturan dan privasi</b>, <b>Akun</b>, lalu <b>Unduh data Anda</b>.</li>
-          <li>Pilih format <b>JSON</b> dan minta data. Tunggu sampai siap, lalu unduh file ZIP-nya.</li>
-          <li>Unggah file ZIP itu (atau file JSON/TXT di dalamnya) di sini.</li>
-        </ol>
-        <label class="file">
-          <input id="tiktok-file" type="file" accept=".zip,.json,.txt,application/zip,application/json,text/plain">
-          <span>Pilih file arsip TikTok</span>
-        </label>
-        <p class="hint small">File dibuka di browser ini saja. Aplikasi mencari riwayat pesanan TikTok Shop di dalamnya dan melewati pesanan yang dibatalkan.</p>
-      </div>
-
-      <div class="tabpanel" data-panel="csv" hidden>
-        <p class="hint">Punya catatan sendiri di spreadsheet? Simpan sebagai CSV dengan kolom <code>platform, tanggal, toko, produk, total</code>.</p>
-        <label class="file">
-          <input id="csv-file" type="file" accept=".csv,text/csv">
-          <span>Pilih file CSV</span>
-        </label>
-        <textarea id="csv-text" rows="5" placeholder="atau tempel isi CSV di sini"></textarea>
-        <button id="btn-csv" class="btn primary" type="button">Baca CSV</button>
-      </div>
-
-      <div id="sources" class="sources" aria-live="polite"></div>
-      <p id="msg" class="msg" role="status"></p>
+  <main class="layout">
+    <section class="intro" aria-labelledby="judul">
+      <h1 id="judul">Semua paket belanjamu tahun ini, dalam satu resi.</h1>
+      <p class="lead">Masukkan belanja Shopee dan TikTok Shop, lalu lihat totalnya, setara berapa jam kerja UMR, dan kamu tipe pembeli yang mana. Semua dihitung di HP atau laptopmu sendiri. Tidak ada data yang dikirim ke server.</p>
+      <p class="intro-actions">
+        <a class="btn primary" href="#data">Isi data belanjaku</a>
+      </p>
     </section>
 
-    <section class="panel">
-      <h2><span class="num">2</span> Atur hitungan</h2>
-      <div class="grid2">
-        <label class="field"><span>UMR per bulan</span><input id="umr" inputmode="numeric"></label>
-        <label class="field"><span>Label UMR di kartu</span><input id="umr-label" maxlength="30"></label>
-        <label class="field"><span>Tahun</span>
-          <select id="year"></select>
-        </label>
-        <label class="field"><span>Nama di kartu (opsional)</span><input id="name" maxlength="20" placeholder="kosongkan kalau tidak mau"></label>
+    <aside class="preview" aria-labelledby="judul-resi">
+      <h2 id="judul-resi" class="visually-hidden">Resi kamu</h2>
+      <div class="preview-sticky">
+        <p id="sample-note" class="sample-note">Ini contoh dari 73 pesanan rekaan. Begitu kamu mengisi data sendiri, resinya ikut berubah.</p>
+        <div class="card-frame">
+          <canvas id="card" width="1080" height="1920" role="img" aria-label="Resi rekap belanja"></canvas>
+        </div>
+        <div class="actions">
+          <button id="btn-download" class="btn primary" type="button">Unduh gambar</button>
+          <button id="btn-share" class="btn secondary" type="button" hidden>Bagikan</button>
+        </div>
       </div>
-      <p class="hint small">Bawaan: UMP DKI Jakarta 2026 Rp5.729.876. Upah per jam dihitung UMR dibagi 173 jam, sesuai cara hitung upah lembur di Kepmenakertrans 102/2004. Satu hari kerja dihitung 8 jam.</p>
-    </section>
+    </aside>
 
-    <section class="panel result">
-      <h2><span class="num">3</span> Kartu kamu</h2>
-      <div class="card-wrap">
-        <canvas id="card" width="1080" height="1920" aria-label="Kartu rekap belanja"></canvas>
-      </div>
-      <div class="actions">
-        <button id="btn-download" class="btn primary" type="button">Unduh gambar</button>
-        <button id="btn-share" class="btn ghost" type="button" hidden>Bagikan</button>
-      </div>
-      <details class="detail">
-        <summary>Lihat rincian angka</summary>
-        <dl id="detail"></dl>
-      </details>
-    </section>
+    <div class="work">
+      <section id="data" class="sheet" aria-labelledby="judul-data" tabindex="-1">
+        <h2 id="judul-data">Data belanja</h2>
+        <p class="hint">Pilih cara yang paling gampang. Boleh digabung, misalnya Shopee lewat total dan TikTok lewat arsip data.</p>
+
+        <div class="tabs" role="tablist" aria-label="Cara memasukkan data">
+          <button type="button" role="tab" id="tab-cepat" aria-controls="panel-cepat" aria-selected="true" data-tab="cepat">Ketik total</button>
+          <button type="button" role="tab" id="tab-shopee" aria-controls="panel-shopee" aria-selected="false" tabindex="-1" data-tab="shopee">Tempel Shopee</button>
+          <button type="button" role="tab" id="tab-tiktok" aria-controls="panel-tiktok" aria-selected="false" tabindex="-1" data-tab="tiktok">Arsip TikTok</button>
+          <button type="button" role="tab" id="tab-csv" aria-controls="panel-csv" aria-selected="false" tabindex="-1" data-tab="csv">File CSV</button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-cepat" aria-labelledby="tab-cepat" data-panel="cepat">
+          <p class="hint">Paling cepat. Di aplikasi Shopee, buka <b>Saya</b>, lalu <b>Shopee Member</b>, dan ketuk panah kecil di banner untuk melihat total belanja. Totalnya dibagi Januari sampai Juni dan Juli sampai Desember, jadi jumlahkan keduanya.</p>
+          <div class="fields">
+            <label class="field"><span>Total Shopee</span><input id="q-shopee" inputmode="numeric" autocomplete="off" placeholder="3.500.000"></label>
+            <label class="field"><span>Total TikTok Shop</span><input id="q-tiktok" inputmode="numeric" autocomplete="off" placeholder="2.100.000"></label>
+            <label class="field"><span>Marketplace lain, kalau ada</span><input id="q-lainnya" inputmode="numeric" autocomplete="off" placeholder="500.000"></label>
+          </div>
+          <p class="hint small">Angka yang kamu ketik di sini menggantikan total dari pesanan yang diunggah untuk platform yang sama.</p>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-shopee" aria-labelledby="tab-shopee" data-panel="shopee" hidden>
+          <ol class="steps">
+            <li>Buka <b>shopee.co.id</b> di browser, masuk, lalu buka <b>Pesanan Saya</b> dan tab <b>Selesai</b>.</li>
+            <li>Gulir ke bawah sampai semua pesanan tahun ini muncul.</li>
+            <li>Pilih semua teks (Ctrl+A, atau tahan layar lalu <b>Pilih semua</b>), salin, lalu tempel di bawah.</li>
+          </ol>
+          <label class="field"><span>Teks halaman Pesanan Saya</span><textarea id="shopee-text" rows="7"></textarea></label>
+          <button id="btn-shopee" class="btn primary" type="button">Baca pesanan Shopee</button>
+          <p class="hint small">Yang dibaca adalah baris "Total Pesanan" atau "Total N produk". Pesanan yang dibatalkan dilewati. Daftar Shopee biasanya tanpa tanggal, jadi bulan paling boros diambil dari sumber lain.</p>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-tiktok" aria-labelledby="tab-tiktok" data-panel="tiktok" hidden>
+          <ol class="steps">
+            <li>Di TikTok buka <b>Profil</b>, menu tiga garis, <b>Pengaturan dan privasi</b>, <b>Akun</b>, lalu <b>Unduh data Anda</b>.</li>
+            <li>Pilih format <b>JSON</b> dan minta datanya. Setelah siap, unduh file ZIP-nya.</li>
+            <li>Pilih file ZIP itu di sini, atau file JSON atau TXT di dalamnya.</li>
+          </ol>
+          <label class="file">
+            <input id="tiktok-file" type="file" accept=".zip,.json,.txt,application/zip,application/json,text/plain">
+            <span>Pilih arsip TikTok</span>
+          </label>
+          <p class="hint small">File dibuka di browser ini saja. Riwayat pesanan TikTok Shop dicari di dalamnya, dan pesanan yang dibatalkan dilewati.</p>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-csv" aria-labelledby="tab-csv" data-panel="csv" hidden>
+          <p class="hint">Punya catatan sendiri di spreadsheet? Simpan sebagai CSV dengan kolom <code>platform, tanggal, toko, produk, total</code>.</p>
+          <label class="file">
+            <input id="csv-file" type="file" accept=".csv,text/csv">
+            <span>Pilih file CSV</span>
+          </label>
+          <label class="field"><span>Atau tempel isi CSV</span><textarea id="csv-text" rows="5"></textarea></label>
+          <button id="btn-csv" class="btn primary" type="button">Baca CSV</button>
+        </div>
+
+        <div id="sources" class="sources"></div>
+        <p id="msg" class="msg" role="status" aria-live="polite"></p>
+        <button id="btn-sample" class="btn text" type="button" hidden>Lihat lagi contohnya</button>
+      </section>
+
+      <section class="sheet" aria-labelledby="judul-hitung">
+        <h2 id="judul-hitung">Cara hitung</h2>
+        <div class="fields two">
+          <label class="field"><span>UMR per bulan</span><input id="umr" inputmode="numeric" autocomplete="off"></label>
+          <label class="field"><span>Tulisan UMR di resi</span><input id="umr-label" maxlength="30" autocomplete="off"></label>
+          <label class="field"><span>Tahun</span><select id="year"></select></label>
+          <label class="field"><span>Nama di resi, kalau mau</span><input id="name" maxlength="20" autocomplete="off"></label>
+        </div>
+        <p class="hint small">Bawaan: UMP DKI Jakarta 2026, Rp5.729.876. Upah per jam adalah UMR dibagi 173 jam, sama dengan cara hitung upah lembur di Kepmenakertrans 102/2004. Satu hari kerja dihitung 8 jam.</p>
+        <details class="detail">
+          <summary>Lihat rincian angka</summary>
+          <dl id="detail"></dl>
+        </details>
+      </section>
+    </div>
   </main>
 
   <footer class="foot">
-    <p>Proyek sumber terbuka berlisensi MIT. Tidak berafiliasi dengan Shopee, TikTok, atau Tokopedia. Angka hanya perkiraan dari data yang kamu masukkan.</p>
+    <p>Sumber terbuka, lisensi MIT. Tidak berafiliasi dengan Shopee, TikTok, atau Tokopedia. Angkanya perkiraan dari data yang kamu masukkan.</p>
   </footer>
 
   <script type="module" src="src/app.js"></script>

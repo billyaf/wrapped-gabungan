@@ -1,22 +1,36 @@
 // Penghubung antarmuka. Tidak ada fetch, tidak ada penyimpanan, tidak ada analitik.
 import { parseShopeeText, parseTikTokExport, parseCSV, parseRupiah } from './parsers.js';
 import { buildRecap, DEFAULT_UMR, DEFAULT_UMR_LABEL, formatRupiah, formatNumber } from './recap.js';
-import { drawCard, canvasToBlob } from './card.js';
+import { drawCard, canvasToBlob, CARD_FONTS } from './card.js';
 import { readZipText } from './unzip.js';
 import { SAMPLE_ORDERS } from './sample-data.js';
 
 const $ = (id) => document.getElementById(id);
-const COLORS = { shopee: 'var(--shopee)', tiktok: 'var(--tiktok)', lainnya: 'var(--pink)' };
 const NAMES = { shopee: 'Shopee', tiktok: 'TikTok Shop', lainnya: 'Lainnya' };
 
-/** Setiap sumber data: { id, label, platform, orders } */
+/** Setiap sumber data: { id, label, orders, sample? } */
 const state = { sources: [], nextId: 1 };
+const SAMPLE_LABEL = 'Data contoh';
+
+function sampleActive() {
+  return state.sources.some((s) => s.sample);
+}
+
+function dropSample() {
+  state.sources = state.sources.filter((s) => !s.sample);
+}
+
+function loadSample() {
+  dropSample();
+  state.sources.push({ id: state.nextId++, label: SAMPLE_LABEL, orders: SAMPLE_ORDERS.map((o) => ({ ...o })), sample: true });
+}
 
 function addSource(label, orders) {
   if (!orders.length) {
     say('Tidak ada pesanan yang terbaca. Coba cara lain atau cek lagi teksnya.', true);
     return;
   }
+  dropSample();
   state.sources.push({ id: state.nextId++, label, orders });
   const sum = orders.reduce((s, o) => s + o.total, 0);
   say(`${formatNumber(orders.length)} pesanan terbaca, total ${formatRupiah(sum)}.`);
@@ -57,6 +71,12 @@ function render() {
   const s = settings();
   current = buildRecap(allOrders(), { umr: s.umr, year: s.year, quick: quickTotals() });
   drawCard($('card'), current, { year: s.year || '', umrLabel: s.umrLabel, name: s.name });
+  $('card').setAttribute('aria-label', current.total
+    ? `Resi rekap belanja: total ${formatRupiah(current.total)}, setara ${formatNumber(current.workHours)} jam kerja ${s.umrLabel}, tipe pembeli ${current.persona.title}.`
+    : 'Resi rekap belanja masih kosong. Isi data belanja dulu.');
+  const quick = Object.values(quickTotals()).some(Boolean);
+  $('sample-note').hidden = !sampleActive();
+  $('btn-sample').hidden = sampleActive() || state.sources.length > 0 || quick;
   renderSources();
   renderDetail(current, s);
 }
@@ -65,18 +85,21 @@ function renderSources() {
   const box = $('sources');
   box.replaceChildren();
   for (const src of state.sources) {
+    if (src.sample) continue;
     const row = document.createElement('div');
     row.className = 'source';
     const left = document.createElement('div');
-    const dot = document.createElement('span');
-    dot.className = 'dot';
-    dot.style.background = COLORS[src.orders[0]?.platform] || COLORS.lainnya;
+    left.className = 'source-info';
+    const sw = document.createElement('span');
+    const plat = src.orders[0]?.platform;
+    sw.className = `swatch ${NAMES[plat] ? plat : 'lainnya'}`;
+    sw.setAttribute('aria-hidden', 'true');
     const b = document.createElement('b');
     b.textContent = src.label;
-    const small = document.createElement('span');
+    const small = document.createElement('small');
     const sum = src.orders.reduce((a, o) => a + o.total, 0);
-    small.textContent = ` · ${formatNumber(src.orders.length)} pesanan · ${formatRupiah(sum)}`;
-    left.append(dot, b, small);
+    small.textContent = `${formatNumber(src.orders.length)} pesanan, ${formatRupiah(sum)}`;
+    left.append(sw, b, small);
     const del = document.createElement('button');
     del.type = 'button';
     del.textContent = 'Hapus';
@@ -118,21 +141,33 @@ function renderDetail(r, s) {
   }
 }
 
-// --- Tab ---
-document.querySelectorAll('[data-tab]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== btn.dataset.tab; });
+// --- Tab, dengan panah kiri/kanan, Home dan End sesuai pola tab ARIA ---
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectTab(btn, focus) {
+  for (const b of tabs) {
+    const on = b === btn;
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+  }
+  document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== btn.dataset.tab; });
+  if (focus) btn.focus();
+}
+tabs.forEach((btn, i) => {
+  btn.addEventListener('click', () => selectTab(btn, false));
+  btn.addEventListener('keydown', (e) => {
+    const map = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+    if (!(e.key in map)) return;
+    e.preventDefault();
+    selectTab(tabs[(map[e.key] + tabs.length) % tabs.length], true);
   });
 });
 
 // --- Sumber data ---
 $('btn-sample').addEventListener('click', () => {
-  state.sources = state.sources.filter((s) => s.label !== 'Data contoh');
-  addSource('Data contoh', SAMPLE_ORDERS.map((o) => ({ ...o })));
-  $('year').value = '2026';
+  loadSample();
+  $('year').value = String(SAMPLE_YEAR);
+  say('');
   render();
-  $('card').scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 
 $('btn-shopee').addEventListener('click', () => {
@@ -194,7 +229,13 @@ $('year').append(all);
 $('umr').value = DEFAULT_UMR.toLocaleString('id-ID');
 $('umr-label').value = DEFAULT_UMR_LABEL;
 
-['q-shopee', 'q-tiktok', 'q-lainnya', 'umr', 'umr-label', 'year', 'name'].forEach((id) => {
+['q-shopee', 'q-tiktok', 'q-lainnya'].forEach((id) => {
+  $(id).addEventListener('input', () => {
+    if ($(id).value.trim()) dropSample();
+    render();
+  });
+});
+['umr', 'umr-label', 'year', 'name'].forEach((id) => {
   $(id).addEventListener('input', render);
 });
 
@@ -242,4 +283,13 @@ $('btn-share').addEventListener('click', async () => {
   } catch { /* dibatalkan pengguna */ }
 });
 
-render();
+// Mulai dengan data contoh supaya resi langsung terlihat. Tunggu font dulu agar kartu tidak
+// tergambar dengan huruf cadangan, tapi jangan lebih dari 1,5 detik.
+const SAMPLE_YEAR = 2026;
+loadSample();
+if ($('year').querySelector(`option[value="${SAMPLE_YEAR}"]`)) $('year').value = String(SAMPLE_YEAR);
+const fontsReady = document.fonts
+  ? Promise.all(CARD_FONTS.map((f) => document.fonts.load(f))).catch(() => {})
+  : Promise.resolve();
+Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1500))]).then(render);
+fontsReady.then(render);
