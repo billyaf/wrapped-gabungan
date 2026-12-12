@@ -28,11 +28,11 @@ Wrapped Gabungan menggabungkan keduanya jadi satu kartu ukuran Story (1080x1920)
 
 ## Coba sekarang
 
-- Demo: *(tautan GitHub Pages menyusul setelah repo terbit)*
+- Demo: https://billyaf.github.io/wrapped-gabungan/ (aktif setelah GitHub Pages dinyalakan)
 - Atau jalankan lokal:
 
 ```bash
-git clone https://github.com/<username>/wrapped-gabungan.git
+git clone https://github.com/billyaf/wrapped-gabungan.git
 cd wrapped-gabungan
 npm start          # sama dengan: python3 -m http.server 8080
 # buka http://localhost:8080 lalu klik "Coba dengan data contoh"
