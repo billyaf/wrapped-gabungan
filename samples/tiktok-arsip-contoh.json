@@ -1,0 +1,70 @@
+{
+  "TikTok Shop": {
+    "Order History": {
+      "OrderHistories": [
+        {
+          "order_date": "2026-01-03 19:20:00",
+          "order_id": "57000000000000",
+          "product_name": "Spatula Silikon Set",
+          "sku_quantity": 1,
+          "shop_name": "Dapur Kekinian",
+          "total_price": "Rp46.000",
+          "order_status": "Completed"
+        },
+        {
+          "order_date": "2026-01-05 19:21:00",
+          "order_id": "57100000000001",
+          "product_name": "Parfum 30ml Aroma Vanilla",
+          "sku_quantity": 1,
+          "shop_name": "Parfum Isi Ulang",
+          "total_price": "Rp21.000",
+          "order_status": "Completed"
+        },
+        {
+          "order_date": "2026-01-14 19:22:00",
+          "order_id": "57200000000002",
+          "product_name": "Pashmina Ceruty Babydoll",
+          "sku_quantity": 1,
+          "shop_name": "Hijab Adem Official",
+          "total_price": "Rp26.000",
+          "order_status": "Completed"
+        },
+        {
+          "order_date": "2026-01-15 19:23:00",
+          "order_id": "57300000000003",
+          "product_name": "Kaos Oversize Polos",
+          "sku_quantity": 1,
+          "shop_name": "Outfit Harian Store",
+          "total_price": "Rp39.000",
+          "order_status": "Completed"
+        },
+        {
+          "order_date": "2026-03-01 19:24:00",
+          "order_id": "57400000000004",
+          "product_name": "Kaos Oversize Polos",
+          "sku_quantity": 1,
+          "shop_name": "Outfit Harian Store",
+          "total_price": "Rp74.000",
+          "order_status": "Completed"
+        },
+        {
+          "order_date": "2026-03-09 19:25:00",
+          "order_id": "57500000000005",
+          "product_name": "Parfum 30ml Aroma Vanilla",
+          "sku_quantity": 1,
+          "shop_name": "Parfum Isi Ulang",
+          "total_price": "Rp32.000",
+          "order_status": "Completed"
+        },
+        {
+          "order_date": "2026-05-02 10:00:00",
+          "order_id": "5799",
+          "product_name": "Barang batal",
+          "shop_name": "Toko X",
+          "total_price": "Rp50.000",
+          "order_status": "Cancelled"
+        }
+      ]
+    }
+  }
+}

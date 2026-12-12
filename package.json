@@ -1,0 +1,12 @@
+{
+  "name": "wrapped-gabungan",
+  "version": "0.1.0",
+  "description": "Rekap belanja Shopee + TikTok Shop dalam satu kartu, diolah 100% di perangkatmu.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/",
+    "start": "python3 -m http.server 8080"
+  }
+}

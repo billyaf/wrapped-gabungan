@@ -1,0 +1,73 @@
+Toko Rumah Rapi
+Chat
+Kunjungi Toko
+Pesanan telah sampai | SELESAI
+Rak Sepatu Susun 5
+Variasi: Standar
+x1
+Rp180.000
+Total Pesanan:Rp190.000
+Beli Lagi
+
+Kopi Kenangan Rasa
+Chat
+Kunjungi Toko
+Pesanan telah sampai | SELESAI
+Kopi Susu Literan 1L
+Variasi: Standar
+x1
+Rp66.000
+Total Pesanan:Rp76.000
+Beli Lagi
+
+Toko Rumah Rapi
+Chat
+Kunjungi Toko
+Pesanan telah sampai | SELESAI
+Gantungan Baju Stainless 10pcs
+Variasi: Standar
+x1
+Rp85.000
+Total Pesanan:Rp95.000
+Beli Lagi
+
+Skincare Lokal ID
+Chat
+Kunjungi Toko
+Pesanan telah sampai | SELESAI
+Serum Niacinamide 20ml
+Variasi: Standar
+x1
+Rp111.000
+Total Pesanan:Rp121.000
+Beli Lagi
+
+Toko Rumah Rapi
+Chat
+Kunjungi Toko
+Pesanan telah sampai | SELESAI
+Rak Sepatu Susun 5
+Variasi: Standar
+x1
+Rp80.000
+Total Pesanan:Rp90.000
+Beli Lagi
+
+Skincare Lokal ID
+Chat
+Kunjungi Toko
+Pesanan telah sampai | SELESAI
+Facial Wash 100ml
+Variasi: Standar
+x1
+Rp42.000
+Total Pesanan:Rp52.000
+Beli Lagi
+
+Toko Batal Saja
+Chat
+Kunjungi Toko
+DIBATALKAN
+Barang yang batal dibeli
+x1
+Total Pesanan:Rp99.000
