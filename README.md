@@ -2,7 +2,7 @@
 
 **Rekap belanja Shopee + TikTok Shop dalam satu kartu, lengkap dengan "setara berapa jam kerja UMR". Diolah 100% di perangkatmu.**
 
-Try Here : https://wrapped-gabungan.vercel.app/
+**[Coba langsung di wrapped-gabungan.vercel.app](https://wrapped-gabungan.vercel.app/)**
 
 <p align="center"><img src="docs/contoh-kartu.png" alt="Contoh resi Wrapped Gabungan: total Rp6.632.000, setara 200 jam kerja UMR Jakarta, tipe pembeli Penjelajah Dua Dunia" width="300"></p>
 
@@ -30,14 +30,14 @@ Wrapped Gabungan menggabungkan keduanya jadi satu kartu ukuran Story (1080x1920)
 
 ## Coba sekarang
 
-- Demo online: menyusul, tautannya ditaruh di sini begitu sudah aktif.
+- Demo online: [wrapped-gabungan.vercel.app](https://wrapped-gabungan.vercel.app/), di-hosting di Vercel.
 - Jalankan lokal:
 
 ```bash
 git clone https://github.com/billyaf/wrapped-gabungan.git
 cd wrapped-gabungan
 npm start          # sama dengan: python3 -m http.server 8080
-# buka http://localhost:8080 lalu klik "Coba dengan data contoh"
+# buka http://localhost:8080, data contoh langsung tampil
 ```
 
 Tidak ada dependensi dan tidak ada build step. Cukup HTML, CSS, dan JavaScript modul.

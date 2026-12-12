@@ -8,8 +8,8 @@ Aku bikin Wrapped Gabungan: rekap belanja Shopee + TikTok Shop dalam satu kartu 
 
 Gratis, open source, dan semua dihitung di HP sendiri. Tidak ada data yang dikirim ke server.
 
-Coba: [link demo]
-Kode: [link GitHub]
+Coba: https://wrapped-gabungan.vercel.app
+Kode: https://github.com/billyaf/wrapped-gabungan
 
 Kamu habis berapa jam kerja tahun ini?
 
